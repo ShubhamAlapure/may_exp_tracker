@@ -24,14 +24,14 @@ export default function LandingPage() {
           <SignedOut>
             <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
               <button 
-                onClick={() => openSignIn({ mode: 'modal' })}
+                onClick={() => openSignIn()}
                 className="text-body-md hover-glow" 
                 style={{ background: 'transparent', border: 'none', color: 'var(--on-surface-variant)', cursor: 'pointer' }}
               >
                 Sign In
               </button>
               <button 
-                onClick={() => openSignUp({ mode: 'modal' })}
+                onClick={() => openSignUp()}
                 className="btn-primary" 
                 style={{ padding: '8px 24px' }}
               >
@@ -176,7 +176,7 @@ export default function LandingPage() {
               <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><FiCheckCircle color="var(--primary)" size={20} /> Standard Reports</li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'rgba(255,255,255,0.3)' }}><FiCheckCircle color="rgba(255,255,255,0.2)" size={20} /> No AI Insights</li>
             </ul>
-            <button onClick={() => openSignUp({ mode: 'modal' })} className="btn-secondary" style={{ width: '100%', padding: '16px' }}>Get Started</button>
+            <button onClick={() => openSignUp()} className="btn-secondary" style={{ width: '100%', padding: '16px' }}>Get Started</button>
           </div>
 
           <div className="glass-panel hover-lift animate-pulse-glow" style={{ padding: '56px', border: '1px solid var(--primary)', background: 'rgba(255,69,0,0.05)', position: 'relative', overflow: 'hidden' }}>
@@ -188,7 +188,7 @@ export default function LandingPage() {
               <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><FiCheckCircle color="var(--primary)" size={20} /> Advanced AI Insights</li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><FiCheckCircle color="var(--primary)" size={20} /> Custom Themes</li>
             </ul>
-            <button onClick={() => openSignUp({ mode: 'modal' })} className="btn-primary" style={{ width: '100%', padding: '16px' }}>Start Free Trial</button>
+            <button onClick={() => openSignUp()} className="btn-primary" style={{ width: '100%', padding: '16px' }}>Start Free Trial</button>
           </div>
         </div>
       </section>
