@@ -22,7 +22,7 @@ export default function Budgets() {
         </p>
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(250px, 100%, 350px), 1fr))', gap: '24px' }}>
         {Object.entries(summary.allocations).map(([category, amount]) => {
           const numAmount = amount as number;
           const budgetLimit = summary.budgetLimits?.[category] || 0;

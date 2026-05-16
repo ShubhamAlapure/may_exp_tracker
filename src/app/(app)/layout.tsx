@@ -6,8 +6,8 @@ export default function AppLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', paddingBottom: '120px' }}>
-      <main style={{ width: '100%', maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', flexGrow: 1 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', paddingBottom: 'clamp(80px, 15vw, 120px)' }}>
+      <main style={{ width: '100%', maxWidth: '1200px', margin: '0 auto', padding: 'clamp(24px, 5vw, 40px) var(--container-padding)', flexGrow: 1 }}>
         {children}
       </main>
       <Dock />

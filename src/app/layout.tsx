@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   description: "Your daily expense tracker, revitalized.",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+
 import { ClerkProvider } from "@clerk/nextjs";
 
 export default function RootLayout({

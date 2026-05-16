@@ -19,25 +19,36 @@ export default function Dock() {
   return (
     <div style={{
       position: 'fixed',
-      bottom: '32px',
+      bottom: 'clamp(16px, 4vw, 32px)',
       left: '50%',
       transform: 'translateX(-50%)',
       display: 'flex',
       alignItems: 'center',
-      gap: '12px',
-      padding: '12px 24px',
-      background: 'rgba(17, 19, 25, 0.8)',
+      gap: 'clamp(4px, 2vw, 12px)',
+      padding: 'clamp(8px, 2vw, 12px) clamp(12px, 4vw, 24px)',
+      background: 'rgba(17, 19, 25, 0.85)',
       backdropFilter: 'blur(40px)',
+      WebkitBackdropFilter: 'blur(40px)',
       border: '1px solid rgba(255, 69, 0, 0.3)',
       borderRadius: '100px',
       boxShadow: '0 20px 50px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
       zIndex: 1000,
+      width: 'max-content',
+      maxWidth: 'calc(100vw - 32px)',
       animation: 'slideUpFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards'
     }}>
+      <style dangerouslySetInnerHTML={{ __html: `
+        @media (max-width: 640px) {
+          .dock-brand-text { display: none !important; }
+          .dock-brand-container { border-right: none !important; margin-right: 0 !important; padding-right: 0 !important; }
+          .dock-item { width: 40px !important; height: 40px !important; }
+          .dock-item svg { width: 18px !important; height: 18px !important; }
+        }
+      `}} />
       {/* Brand Icon & Name */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingRight: '12px', borderRight: '1px solid rgba(255,255,255,0.1)', marginRight: '4px' }}>
+      <div className="dock-brand-container" style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingRight: '12px', borderRight: '1px solid rgba(255,255,255,0.1)', marginRight: '4px' }}>
         <Logo size={28} />
-        <span style={{ fontWeight: 800, fontSize: '18px', letterSpacing: '-0.02em', background: 'linear-gradient(to right, #fff, rgba(255,255,255,0.7))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+        <span className="dock-brand-text" style={{ fontWeight: 800, fontSize: '18px', letterSpacing: '-0.02em', background: 'linear-gradient(to right, #fff, rgba(255,255,255,0.7))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
           AuraFinance
         </span>
       </div>
